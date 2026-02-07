@@ -108,6 +108,8 @@ uint32_t particle_system_get_particle_count(const ParticleSystem* sys);
 
 
 Emitter* particle_system_add_emitter(ParticleSystem* sys, const EmitterConfig* config);
+bool particle_system_remove_emitter(ParticleSystem* sys, Emitter* em);
+
 void emitter_set_position(Emitter* em, float x, float y);
 void emitter_start(Emitter* em);
 void emitter_stop(Emitter* em);

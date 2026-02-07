@@ -443,6 +443,23 @@ Emitter* particle_system_add_emitter(ParticleSystem* sys, const EmitterConfig* c
 	return em;
 }
 
+bool particle_system_remove_emitter(ParticleSystem* sys, Emitter* em) {
+	if (!sys || !em) return false;
+
+	ptrdiff_t index = em - sys->emitters;
+	if (index < 0 || (uint32_t)index >= sys->emitter_count) return false;
+
+	pool_destroy(&em->pool);
+
+	uint32_t last = sys->emitter_count - 1;
+	if ((uint32_t)index != last) {
+		sys->emitters[index] = sys->emitters[last];
+	}
+	sys->emitter_count--;
+
+	return true;
+}
+
 void emitter_set_position(Emitter* em, float x, float y) {
 	if (!em) return;
 	em->offset_x = x;
